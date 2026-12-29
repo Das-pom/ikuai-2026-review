@@ -7,7 +7,7 @@
 button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;display:flex;align-items:center;justify-content:center;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 svg,img{display:block}svg{fill:currentColor}.defs{position:absolute;width:0;height:0;overflow:hidden}
-.track>div{height:92svh;scroll-snap-align:start}.track>div:last-child{height:100dvh}
+.track>div{height:92vh;height:92svh;scroll-snap-align:start;scroll-snap-stop:always}.track>div:last-child{height:100vh;height:100dvh}
 .frame,header,footer,section,main,#mix,.field,.atmos,.hero-fx{position:absolute;inset:0}
 .frame{position:fixed;overflow:hidden;isolation:isolate}
 header,footer{z-index:20;left:var(--pad);right:var(--pad);bottom:auto;top:max(var(--edge),env(safe-area-inset-top));display:flex;align-items:center;justify-content:space-between;pointer-events:none}
@@ -245,7 +245,7 @@ dialog::backdrop{background:#020308cf;backdrop-filter:blur(10px)}
    MOBILE PORTRAIT — 6 VARIED EDITORIAL LAYOUTS (ZERO REPETITIVE FATIGUE!)
    ═══════════════════════════════════════════════════════════════════ */
 @media(max-aspect-ratio:1/1){
- :root{--pad:6vw;--edge:clamp(15px,3.2svh,34px);--body:min(3.85vw,1.88svh,20px)}
+ :root{--pad:6vw;--edge:clamp(15px,3.2vh,34px);--edge:clamp(15px,3.2svh,34px);--body:min(3.85vw,1.88vh,20px);--body:min(3.85vw,1.88svh,20px)}
  header,footer{left:var(--pad);right:var(--pad)}
  .home img{width:min(17.5vw,84px)}
  .hd-actions{gap:12px}
@@ -263,8 +263,8 @@ dialog::backdrop{background:#020308cf;backdrop-filter:blur(10px)}
 
  section,section.reverse{align-items:flex-start}
  .copy,.reverse .copy{left:var(--pad);width:calc(100% - var(--pad)*2);font-size:var(--body);line-height:1.58}
- h2{font-size:min(8.6vw,4.3svh,52px);line-height:1.15}
- .label{font-size:min(2.6vw,1.35svh,14px);margin-bottom:.95em;gap:.8em;letter-spacing:.14em}
+ h2{font-size:min(8.6vw,4.3vh,52px);font-size:min(8.6vw,4.3svh,52px);line-height:1.15}
+ .label{font-size:min(2.6vw,1.35vh,14px);font-size:min(2.6vw,1.35svh,14px);margin-bottom:.95em;gap:.8em;letter-spacing:.14em}
  time{gap:.8em}
  p{margin-top:.75em;max-width:none}
 
@@ -272,7 +272,7 @@ dialog::backdrop{background:#020308cf;backdrop-filter:blur(10px)}
  #opening{--x:52%;--y:58%;--art:215vw}
  #opening .atmos{background:radial-gradient(ellipse 74% 38% at 58% 58%,#ff3d166e,transparent),linear-gradient(148deg,#030407 14%,#101420 40%,#262e3c 55%,#090b10 70%)}
  #opening .hero-echo{left:-6%;top:11%;width:116vw;transform:none;opacity:.08}
- #opening .copy{left:var(--pad);width:calc(100% - var(--pad)*2);top:max(74px,11svh);height:calc(100svh - max(74px,11svh) - 74px);display:flex;flex-direction:column;justify-content:space-between;margin:0}
+ #opening .copy{left:var(--pad);width:calc(100% - var(--pad)*2);top:max(74px,11vh);top:max(74px,11svh);height:calc(100vh - max(74px,11vh) - 74px);height:calc(100svh - max(74px,11svh) - 74px);display:flex;flex-direction:column;justify-content:space-between;margin:0}
  #opening .label{font-size:min(2.8vw,13px);margin-bottom:.9em}
  .digits{margin-bottom:2.4vw}
  .hero-sub{font-size:7.6vw}
@@ -283,8 +283,8 @@ dialog::backdrop{background:#020308cf;backdrop-filter:blur(10px)}
  #opening:after{content:"";position:absolute;inset:82% 0 0;background:linear-gradient(transparent,#020409d9);pointer-events:none}
 
  /* 2) lay-sandwich — 仅用于3D主体本身就是核心信息（AI / 巨型金属7 / ¥3000卡） */
- .lay-sandwich{--x:50%;--y:47%;--art:min(96vw,41svh)}
- .lay-sandwich .copy{top:max(72px,10.5svh);height:calc(100svh - max(72px,10.5svh) - 72px);display:flex;flex-direction:column;justify-content:space-between}
+ .lay-sandwich{--x:50%;--y:47%;--art:min(96vw,41vh);--art:min(96vw,41svh)}
+ .lay-sandwich .copy{top:max(72px,10.5vh);top:max(72px,10.5svh);height:calc(100vh - max(72px,10.5vh) - 72px);height:calc(100svh - max(72px,10.5svh) - 72px);display:flex;flex-direction:column;justify-content:space-between}
  .lay-sandwich .head,.lay-sandwich .foot{width:100%}
  .lay-sandwich .glass-dock{margin-top:0;padding:14px 15px}
  .lay-sandwich .platforms{margin-bottom:.85em;gap:.45em .95em;font-size:1.02em}
@@ -293,18 +293,18 @@ dialog::backdrop{background:#020308cf;backdrop-filter:blur(10px)}
  .lay-sandwich .meter{margin-top:.65em}
  .lay-sandwich .chip-row{margin-top:0;margin-bottom:.65em;gap:6px}
  .lay-sandwich .chip-row span{padding:5px 11px;font-size:.8em}
- #ai{--x:50%;--y:46%;--art:min(96vw,38svh)}
- #repair{--x:50%;--y:44%;--art:min(102vw,44svh)}
- #service{--x:50%;--y:50%;--art:min(96vw,39svh)}
+ #ai{--x:50%;--y:46%;--art:min(96vw,38vh);--art:min(96vw,38svh)}
+ #repair{--x:50%;--y:44%;--art:min(102vw,44vh);--art:min(102vw,44svh)}
+ #service{--x:50%;--y:50%;--art:min(96vw,39vh);--art:min(96vw,39svh)}
 
  /* 3) lay-top — 重点信息黄金区置顶 + 3D视觉底部压阵（v4 / 电商TOP5 / 标杆案例 / 商城 / 0元安全） */
- .lay-top{--x:50%;--y:77%;--art:min(92vw,38svh)}
- .lay-top .copy{top:max(72px,10.5svh)}
- #product{--x:50%;--y:76%;--art:min(96vw,40svh)}
- #ecom{--x:50%;--y:77%;--art:min(94vw,38svh)}
- #benchmarks{--x:50%;--y:80%;--art:min(86vw,33svh)}
- #mall{--x:50%;--y:75%;--art:min(92vw,39svh)}
- #security{--x:50%;--y:76%;--art:min(96vw,39svh)}
+ .lay-top{--x:50%;--y:77%;--art:min(92vw,38vh);--art:min(92vw,38svh)}
+ .lay-top .copy{top:max(72px,10.5vh);top:max(72px,10.5svh)}
+ #product{--x:50%;--y:76%;--art:min(96vw,40vh);--art:min(96vw,40svh)}
+ #ecom{--x:50%;--y:77%;--art:min(94vw,38vh);--art:min(94vw,38svh)}
+ #benchmarks{--x:50%;--y:80%;--art:min(86vw,33vh);--art:min(86vw,33svh)}
+ #mall{--x:50%;--y:75%;--art:min(92vw,39vh);--art:min(92vw,39svh)}
+ #security{--x:50%;--y:76%;--art:min(96vw,39vh);--art:min(96vw,39svh)}
  .spec-grid{gap:8px;margin-top:1em}
  .spec-grid>div{padding:11px 9px}
  .spec-grid b{font-size:1.22em}
@@ -317,34 +317,34 @@ dialog::backdrop{background:#020308cf;backdrop-filter:blur(10px)}
  #mall ol li{padding:7px 12px;font-size:.92em}
 
  /* 4) lay-cards — 黄金区核心双卡 + 下方3D光环氛围压底（AI客服 + 首问责任制） */
- .lay-cards,#support{--x:50%;--y:77%;--art:min(94vw,39svh)}
+ .lay-cards,#support{--x:50%;--y:77%;--art:min(94vw,39vh);--art:min(94vw,39svh)}
  .lay-cards .visual{opacity:.88}
- .lay-cards .copy{top:max(74px,11svh);display:block;height:auto}
+ .lay-cards .copy{top:max(74px,11vh);top:max(74px,11svh);display:block;height:auto}
  .card-pair{grid-template-columns:1fr;gap:10px;margin-top:1em}
  .mini-card{padding:14px 16px;background:rgba(7,14,26,.88)}
  .mini-card h3{font-size:1.12em}
  .mini-card p{font-size:.88em;margin-top:.38em}
 
  /* 5) lay-diag — 右上角大出血链环 + 居中偏下高对比双模块（新星伙伴） */
- .lay-diag,#partner{--x:74%;--y:24%;--art:min(96vw,38svh)}
+ .lay-diag,#partner{--x:74%;--y:24%;--art:min(96vw,38vh);--art:min(96vw,38svh)}
  .lay-diag .copy{top:39%;width:calc(100% - var(--pad)*2);padding:18px 18px;border-radius:14px;background:rgba(10,12,18,.82);border:1px solid rgba(255,255,255,.13)}
  .lay-diag h3{margin-top:.85em;font-size:1.12em}
 
  /* 6) lay-honor-hero — 重点双资质大卡占绝对黄金C位 + 3D盾牌右下角大气衬底 */
- .lay-honor-hero,#qualification{--x:72%;--y:79%;--art:min(96vw,40svh)}
+ .lay-honor-hero,#qualification{--x:72%;--y:79%;--art:min(96vw,40vh);--art:min(96vw,40svh)}
  .lay-honor-hero .visual{opacity:.72}
- .lay-honor-hero .copy{top:max(74px,11svh)}
+ .lay-honor-hero .copy{top:max(74px,11vh);top:max(74px,11svh)}
  .honor-stack{gap:12px;margin-top:1.1em}
  .honor-card{padding:16px 17px;background:rgba(10,14,24,.88)}
  .honor-card strong{font-size:1.28em}
  .honor-card p{font-size:.82em;margin-top:.4em}
 
  /* 7) Finale 2027 + VIP Benefit Dock */
- #future{--y:44%;--art:max(168vw,103dvh)}
+ #future{--y:44%;--art:max(168vw,103vh);--art:max(168vw,103dvh)}
  #future .visual{scale:.86 1.05}
  #future .visual:after{background:radial-gradient(ellipse 38% 34%,#080609 22%,#130807be 62%,transparent 100%),linear-gradient(#040405d6,transparent 24% 62%,#040405e6)}
  #future .digits{filter:drop-shadow(0 1px 14px #080402ad)}
- #future .copy{width:calc(100% - var(--pad)*2);left:var(--pad);top:max(66px,9svh);height:calc(100svh - max(66px,9svh) - 66px);margin:0;translate:none;justify-content:space-between;gap:10px}
+ #future .copy{width:calc(100% - var(--pad)*2);left:var(--pad);top:max(66px,9vh);top:max(66px,9svh);height:calc(100vh - max(66px,9vh) - 66px);height:calc(100svh - max(66px,9svh) - 66px);margin:0;translate:none;justify-content:space-between;gap:10px}
  .future-hero{width:76%}
  #future .future-hero img{width:24%;margin-bottom:4%}
  #future .future-hero p{font-size:1.15em;margin-top:4%}

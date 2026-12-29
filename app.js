@@ -38,7 +38,7 @@ const scenes=$$('section').map((el,i)=>{
   return {i,imgId,el,link,dot,photo,field:el.querySelector('.field'),art:el.querySelector('.visual'),copy:el.querySelector('.copy'),heroFx:el.querySelector('.hero-fx')};
 });
 const LAST=scenes.length-1;
-const VER='?v=20261228b';
+const VER='?v=20261229a';
 function load(i){
   const sc=scenes[i];
   if(sc&&!sc.photo.hasAttribute('src')) sc.photo.src='assets/'+sc.imgId+'.webp'+VER;
@@ -283,7 +283,9 @@ function warm(index){
 
 function render(){
  raf=0;
- let p=Math.max(0,Math.min(LAST,scrollY/step));
+ if((!w||!h||!step)&&innerWidth&&innerHeight){measure();return}
+ let p=step>0?Math.max(0,Math.min(LAST,scrollY/step)):0;
+ if(!Number.isFinite(p))p=0;
  if(Math.abs(p-Math.round(p))<.004||reduced.matches)p=Math.round(p);
  const index=Math.round(p),a=Math.floor(p),b=Math.ceil(p),t=p-a;
  if(index!==current){
@@ -330,15 +332,28 @@ function render(){
  }
 }
 function queue(){if(!raf)raf=requestAnimationFrame(render)}
-function measure(){
- w=innerWidth;h=innerHeight;step=track.children[1].getBoundingClientRect().y-track.children[0].getBoundingClientRect().y;
+function measure(force=false){
+ const nw=innerWidth,nh=innerHeight;
+ if(!nw||!nh)return;
+ if(w===nw&&h===nh&&step>=100)return;
+ if(!force&&w===nw&&h&&Math.abs(nh-h)<=120&&step>=100)return;
+ w=nw;h=nh;
+ const pxStep=Math.max(300,Math.round(h*.92));
+ const kids=[...track.children];
+ kids.forEach((d,idx)=>{d.style.height=(idx===LAST?h:pxStep)+'px';});
+ const measured=kids.length>1?kids[1].getBoundingClientRect().y-kids[0].getBoundingClientRect().y:pxStep;
+ step=measured>=100?measured:pxStep;
  dpr=devicePixelRatio||1;W=Math.round(w*dpr);H=Math.round(h*dpr);
  for(const sc of scenes){sc.field.width=0;if(sc.heroFx)sc.heroFx.width=0;}
  mix.width=0;queue();
 }
-addEventListener('scroll',queue,{passive:true});addEventListener('resize',measure);
+addEventListener('scroll',queue,{passive:true});
+addEventListener('resize',()=>measure(false));
+addEventListener('orientationchange',()=>setTimeout(()=>measure(true),150));
+addEventListener('load',()=>measure(true));
+addEventListener('pageshow',()=>measure(true));
 reduced.addEventListener('change',queue);
-measure();
+measure(true);
 
 // 10 Bespoke Mix Transitions Remapped Semantically to the New Priority Order:
 // 0: 60° Precision Cut (Opening -> AI)
